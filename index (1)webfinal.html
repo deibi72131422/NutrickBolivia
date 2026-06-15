@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NutriTrack Bolivia — Control Calórico Personalizado</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <style>
+    :root {
+      --moss: #2D5016;
+      --lime: #7CB518;
+      --cream: #F7F3E9;
+      --sand: #EDE8D8;
+      --terra: #C4622D;
+      --ink: #1A1A1A;
+    }
+
+    body {
+      background-color: var(--cream);
+      color: var(--ink);
+    }
+
+    .navbar {
+      background-color: rgba(247, 243, 233, 0.95);
+    }
+
+    .navbar-brand {
+      font-weight: 700;
+      color: var(--moss) !important;
+    }
+
+    .nav-link {
+      color: #4A4A3A;
+      font-weight: 500;
+    }
+
+    .nav-link:hover {
+      color: var(--moss);
+    }
+
+    .btn-moss {
+      background-color: var(--moss);
+      border-color: var(--moss);
+      color: #fff;
+    }
+
+    .btn-moss:hover {
+      background-color: var(--lime);
+      border-color: var(--lime);
+      color: var(--ink);
+    }
+
+    .btn-outline-moss {
+      color: var(--moss);
+      border-color: var(--moss);
+    }
+
+    .btn-outline-moss:hover {
+      background-color: var(--moss);
+      color: #fff;
+    }
+
+    .hero {
+      padding-top: 6rem;
+      padding-bottom: 4rem;
+      min-height: 85vh;
+      display: flex;
+      align-items: center;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: rgba(124, 181, 24, 0.15);
+      color: var(--moss);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.35rem 0.9rem;
+      border-radius: 100px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--moss);
+    }
+
+    .section-eyebrow {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--lime);
+      margin-bottom: 0.5rem;
+    }
+
+    #problema {
+      background-color: var(--moss);
+      color: #fff;
+      border-radius: 1.5rem;
+    }
+
+    #problema .section-eyebrow {
+      color: #A8D44A;
+    }
+
+    #problema .text-muted-custom {
+      color: rgba(255, 255, 255, 0.75) !important;
+    }
+
+    .pain-card {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 1rem;
+      height: 100%;
+    }
+
+    .sol-step-num {
+      width: 2rem;
+      height: 2rem;
+      border-radius: 50%;
+      background: var(--lime);
+      color: var(--moss);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .sol-block {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 1rem;
+    }
+
+    .feat-card {
+      background: #fff;
+      border: 1px solid rgba(45, 80, 22, 0.1);
+      border-radius: 0.75rem;
+      height: 100%;
+    }
+
+    .feat-tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--lime);
+      background: rgba(124, 181, 24, 0.12);
+      padding: 0.2rem 0.6rem;
+      border-radius: 100px;
+    }
+
+    #registro {
+      background-color: var(--ink);
+      color: #fff;
+      border-radius: 1.5rem;
+    }
+
+    #registro .section-eyebrow {
+      color: var(--lime);
+    }
+
+    #registro .text-muted-custom {
+      color: rgba(255, 255, 255, 0.6) !important;
+    }
+
+    .form-card {
+      background: #fff;
+      border-radius: 1rem;
+      color: var(--ink);
+    }
+
+    .form-control:focus,
+    .form-select:focus {
+      border-color: var(--lime);
+      box-shadow: 0 0 0 0.2rem rgba(124, 181, 24, 0.25);
+    }
+
+    .form-control.is-invalid {
+      border-color: #dc3545;
+    }
+
+    footer {
+      background-color: var(--ink);
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    footer a {
+      color: rgba(255, 255, 255, 0.45);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      color: var(--lime);
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg fixed-top border-bottom">
+  <div class="container">
+    <a class="navbar-brand" href="#">NutriTrack</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Menú">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link" href="#problema">Problema</a></li>
+        <li class="nav-item"><a class="nav-link" href="#features">Funciones</a></li>
+        <li class="nav-item"><a class="nav-link" href="#registro">Registro</a></li>
+      </ul>
+      <a href="#registro" class="btn btn-moss ms-lg-3">Crear cuenta</a>
+    </div>
+  </div>
+</nav>
+
+<section id="hero" class="hero">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-8 text-center">
+        <span class="hero-tag mb-3">Plataforma boliviana de nutrición</span>
+        <h1 class="display-4 fw-bold mb-3">Come bien, <em>vive mejor</em>.<br>Con datos reales.</h1>
+        <p class="lead text-secondary mb-4">
+          NutriTrack Bolivia calcula tus calorías según tu cuerpo, registra
+          lo que comes con alimentos bolivianos reales y te ayuda a llevar un control diario.
+        </p>
+        <div class="d-flex flex-wrap gap-3 justify-content-center">
+          <a href="#registro" class="btn btn-moss btn-lg">Crear cuenta gratis</a>
+          <a href="#features" class="btn btn-outline-moss btn-lg">Ver funciones</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="problema" class="py-5 my-4">
+  <div class="container py-4">
+    <div class="row mb-4">
+      <div class="col-lg-6">
+        <p class="section-eyebrow">El problema real</p>
+        <h2 class="display-6 fw-bold mb-3">¿Por qué fracasan las dietas?</h2>
+        <p class="text-muted-custom">
+          La mayoría de las apps de nutrición fueron diseñadas para el mercado estadounidense
+          o europeo. Ninguna entiende la quinua, el api, la sopa de maní ni el almuerzo boliviano.
+          Y sin datos reales, los cálculos son inútiles.
+        </p>
+      </div>
+    </div>
+
+    <div class="row g-3 mb-5">
+      <div class="col-md-6">
+        <div class="pain-card p-4">
+          <h3 class="h6 fw-bold mb-2">Apps genéricas en inglés</h3>
+          <p class="small text-muted-custom mb-0">MyFitnessPal y similares no tienen buñuelos, chicharrón ni salteña en su base de datos.</p>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="pain-card p-4">
+          <h3 class="h6 fw-bold mb-2">Nutricionistas inaccesibles</h3>
+          <p class="small text-muted-custom mb-0">El acceso presencial cuesta entre Bs. 150-400 por consulta, fuera del alcance de muchos.</p>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="pain-card p-4">
+          <h3 class="h6 fw-bold mb-2">Sin datos personalizados</h3>
+          <p class="small text-muted-custom mb-0">Las recomendaciones genéricas ignoran tu peso, talla, actividad y objetivos individuales.</p>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="pain-card p-4">
+          <h3 class="h6 fw-bold mb-2">Ciclo sin progreso real</h3>
+          <p class="small text-muted-custom mb-0">Sin retroalimentación diaria, los hábitos vuelven al punto de partida en semanas.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-4 align-items-center">
+      <div class="col-lg-6">
+        <p class="section-eyebrow">La solución</p>
+        <h2 class="display-6 fw-bold mb-3">NutriTrack Bolivia hace lo que las otras apps no pueden</h2>
+        <p class="text-muted-custom">Una plataforma construida desde Bolivia, para Bolivia.</p>
+      </div>
+      <div class="col-lg-6">
+        <div class="sol-block p-4">
+          <div class="d-flex gap-3 mb-3">
+            <div class="sol-step-num">1</div>
+            <div>
+              <h4 class="h6 fw-bold mb-1">Ingresa tu perfil</h4>
+              <p class="small text-muted-custom mb-0">Edad, peso, talla, sexo y nivel de actividad. La fórmula Mifflin-St Jeor calcula tus calorías exactas.</p>
+            </div>
+          </div>
+          <div class="d-flex gap-3 mb-3">
+            <div class="sol-step-num">2</div>
+            <div>
+              <h4 class="h6 fw-bold mb-1">Registra tus comidas</h4>
+              <p class="small text-muted-custom mb-0">Busca alimentos bolivianos y latinoamericanos. Añade porciones reales.</p>
+            </div>
+          </div>
+          <div class="d-flex gap-3">
+            <div class="sol-step-num">3</div>
+            <div>
+              <h4 class="h6 fw-bold mb-1">Controla tu día</h4>
+              <p class="small text-muted-custom mb-0">Consulta cuántas calorías llevas consumidas frente a tu meta diaria.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="features" class="py-5">
+  <div class="container">
+    <p class="section-eyebrow">Funcionalidades</p>
+    <h2 class="display-6 fw-bold mb-4">Lo esencial del MVP</h2>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="feat-card p-4">
+          <h3 class="h5 fw-bold mb-2">Calculadora calórica TMB/GET</h3>
+          <p class="text-secondary small mb-3">Calcula tu requerimiento calórico diario con la fórmula Mifflin-St Jeor, ajustada a tu nivel de actividad física.</p>
+          <span class="feat-tag">Funcionalidad core</span>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="feat-card p-4">
+          <h3 class="h5 fw-bold mb-2">Base de datos boliviana</h3>
+          <p class="text-secondary small mb-3">Alimentos típicos de Bolivia y Latinoamérica con valores calóricos verificados. Desde quinua hasta sopa de maní.</p>
+          <span class="feat-tag">Exclusivo local</span>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="feat-card p-4">
+          <h3 class="h5 fw-bold mb-2">Registro diario de alimentos</h3>
+          <p class="text-secondary small mb-3">Añade tus comidas por hora y porción. Busca alimentos en segundos y ve cuántas calorías llevas del día.</p>
+          <span class="feat-tag">Uso diario</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="registro" class="py-5 my-4">
+  <div class="container py-4">
+    <p class="section-eyebrow">Empieza hoy</p>
+    <h2 class="display-6 fw-bold mb-2">Crea tu cuenta gratis</h2>
+    <p class="text-muted-custom mb-5">Regístrate para acceder a la calculadora y al registro de alimentos.</p>
+
+    <div class="row g-4 align-items-start">
+      <div class="col-lg-6">
+        <div class="form-card p-4 shadow-sm">
+          <h3 class="h5 fw-bold mb-4">Crear cuenta en NutriTrack</h3>
+          <form id="regForm" novalidate>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label for="fname" class="form-label">Nombre *</label>
+                <input type="text" class="form-control" id="fname" placeholder="María" />
+                <div class="invalid-feedback">Ingresa tu nombre.</div>
+              </div>
+              <div class="col-md-6">
+                <label for="lname" class="form-label">Apellido *</label>
+                <input type="text" class="form-control" id="lname" placeholder="Rojas" />
+                <div class="invalid-feedback">Ingresa tu apellido.</div>
+              </div>
+            </div>
+            <div class="mt-3">
+              <label for="email" class="form-label">Correo electrónico *</label>
+              <input type="email" class="form-control" id="email" placeholder="maria@gmail.com" />
+              <div class="invalid-feedback">Ingresa un correo válido.</div>
+            </div>
+            <div class="mt-3">
+              <label for="password" class="form-label">Contraseña *</label>
+              <input type="password" class="form-control" id="password" placeholder="Mínimo 8 caracteres" />
+              <div class="invalid-feedback">La contraseña debe tener al menos 8 caracteres.</div>
+            </div>
+            <div class="row g-3 mt-1">
+              <div class="col-md-6">
+                <label for="ciudad" class="form-label">Ciudad</label>
+                <select class="form-select" id="ciudad">
+                  <option value="">Selecciona...</option>
+                  <option>Santa Cruz</option>
+                  <option>La Paz</option>
+                  <option>Cochabamba</option>
+                  <option>Oruro</option>
+                  <option>Potosí</option>
+                  <option>Sucre</option>
+                  <option>Trinidad</option>
+                  <option>Cobija</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label for="objetivo" class="form-label">Objetivo</label>
+                <select class="form-select" id="objetivo">
+                  <option value="">Selecciona...</option>
+                  <option>Perder peso</option>
+                  <option>Ganar masa muscular</option>
+                  <option>Mantener peso</option>
+                  <option>Mejorar hábitos</option>
+                </select>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-moss w-100 mt-4">Crear cuenta gratis</button>
+            <p class="form-text text-center mt-3 mb-0">Al registrarte aceptas nuestros Términos y Política de privacidad.</p>
+          </form>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <h3 class="h4 fw-bold mb-4">¿Por qué empezar hoy?</h3>
+        <ul class="list-unstyled">
+          <li class="mb-3">
+            <strong>Diseñado para Bolivia</strong>
+            <p class="small text-muted-custom mb-0">Alimentos, porciones y referencias culturales bolivianas y latinoamericanas.</p>
+          </li>
+          <li class="mb-3">
+            <strong>Cálculo científico</strong>
+            <p class="small text-muted-custom mb-0">Fórmula Mifflin-St Jeor validada para calcular tu requerimiento calórico.</p>
+          </li>
+          <li class="mb-3">
+            <strong>Sin instalación</strong>
+            <p class="small text-muted-custom mb-0">Accede desde cualquier dispositivo con navegador.</p>
+          </li>
+          <li>
+            <strong>Tus datos son tuyos</strong>
+            <p class="small text-muted-custom mb-0">No vendemos tu información personal.</p>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="py-5 mt-4">
+  <div class="container">
+    <div class="row g-4 mb-4">
+      <div class="col-lg-6">
+        <h2 class="h5 text-white fw-bold mb-2">NutriTrack Bolivia</h2>
+        <p class="small mb-0">Plataforma web de control calórico personalizado, construida para el contexto boliviano.</p>
+      </div>
+      <div class="col-6 col-lg-3">
+        <h3 class="h6 text-white text-uppercase small fw-bold mb-3">Producto</h3>
+        <ul class="list-unstyled small">
+          <li class="mb-2"><a href="#features">Funcionalidades</a></li>
+          <li><a href="#registro">Registro</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-lg-3">
+        <h3 class="h6 text-white text-uppercase small fw-bold mb-3">Legal</h3>
+        <ul class="list-unstyled small">
+          <li class="mb-2"><a href="#">Términos de servicio</a></li>
+          <li><a href="#">Política de privacidad</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-top border-secondary pt-3 d-flex flex-column flex-md-row justify-content-between gap-2">
+      <span class="small">© 2026 NutriTrack Bolivia. Todos los derechos reservados.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="modal fade" id="successModal" tabindex="-1" aria-labelledby="successModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header border-0">
+        <h2 class="modal-title h4 fw-bold text-success" id="successModalLabel">Cuenta creada</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body">
+        <p class="mb-0">Tu registro fue enviado correctamente. En una versión con backend recibirías un correo de confirmación para acceder a la plataforma.</p>
+      </div>
+      <div class="modal-footer border-0">
+        <button type="button" class="btn btn-moss" data-bs-dismiss="modal">Entendido</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  document.getElementById('regForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+
+    const fields = [
+      { el: document.getElementById('fname'), test: v => v.trim().length > 0 },
+      { el: document.getElementById('lname'), test: v => v.trim().length > 0 },
+      { el: document.getElementById('email'), test: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) },
+      { el: document.getElementById('password'), test: v => v.length >= 8 }
+    ];
+
+    let valid = true;
+    fields.forEach(({ el, test }) => {
+      const ok = test(el.value);
+      el.classList.toggle('is-invalid', !ok);
+      if (!ok) valid = false;
+    });
+
+    if (valid) {
+      this.reset();
+      fields.forEach(({ el }) => el.classList.remove('is-invalid'));
+      new bootstrap.Modal(document.getElementById('successModal')).show();
+    }
+  });
+</script>
+</body>
+</html>
